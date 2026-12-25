@@ -1214,6 +1214,7 @@
     const conflictId = state.conflictLessonId;
     state.modalSubmitting = false;
     closeModal();
+    closeDrawer();
     if (conflictId) {
       window.setTimeout(() => {
         const card = document.querySelector(`.lesson-card[data-lesson-id="${conflictId}"]`);
