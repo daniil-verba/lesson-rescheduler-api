@@ -10,9 +10,20 @@
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate          # bash / zsh
+# source .venv/bin/activate.fish   # fish
+# .venv\Scripts\activate           # Windows (PowerShell / CMD)
 pip install -r requirements.txt
 uvicorn main:app --reload
+```
+
+> В **fish** нельзя использовать `source .venv/bin/activate` — это POSIX-скрипт для bash/zsh, и fish выдаст ошибку `'case' builtin not inside of switch block`, после чего `pip` и `uvicorn` будут взяты из системы. Используйте `source .venv/bin/activate.fish`.
+
+Команды без активации окружения (работают в любой оболочке, включая fish):
+
+```bash
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/uvicorn main:app --reload
 ```
 
 После старта доступны:
